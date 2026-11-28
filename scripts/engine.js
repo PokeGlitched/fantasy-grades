@@ -33,7 +33,7 @@ let categories = [
     category4
 ]
 
-
+// calculate one individual category
 
 function calculateCategory(category){  
     if (category.possible === 0) {
@@ -42,6 +42,9 @@ function calculateCategory(category){
         return Number((category.earned / category.possible * 100))    
     }
 }
+
+
+// calculate all categories individually
 
 function catProcessor(categories) {
     
@@ -66,6 +69,8 @@ return categoryResults
 
 let results = catProcessor(categories)
 console.log(results)
+
+// calculate final grade 
 
 function calculateOverall(categories) {
     let weightSum = 0
