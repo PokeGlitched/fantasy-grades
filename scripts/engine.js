@@ -1,28 +1,36 @@
 let category1 = {
     name: "Tests",
-    earned: 0,
+    earned: 9,
     possible: 10,
-    weight: 60
+    weight: 30
 }
 
 let category2 = {
     name: "HW",
     earned: 10,
     possible: 0,
-    weight: 60
+    weight: 40
 }
 
 let category3 = {
     name: "Lab",
-    earned: 95,
+    earned: 0,
+    possible: 10,
+    weight: 10
+}
+
+let category4 = {
+    name: "Lab",
+    earned: 85,
     possible: 100,
-    weight: 60
+    weight: 20
 }
 
 let categories = [
     category1,
     category2,
-    category3
+    category3,
+    category4
 ]
 
 
@@ -58,3 +66,25 @@ return categoryResults
 
 let results = catProcessor(categories)
 console.log(results)
+
+function calculateOverall(categories) {
+    let weightSum = 0
+    let totalWeight = 0
+
+    for (let i = 0; i < categories.length; i++) {
+        let currentCat = categories[i]
+
+        if (currentCat.possible === 0) {
+            continue
+        }
+
+        weightSum += currentCat.weight * (currentCat.earned / currentCat.possible)
+        totalWeight += currentCat.weight
+    }
+
+    let finalGrade = (weightSum / totalWeight) * 100
+    return finalGrade + "%"
+}
+
+let final = calculateOverall(categories)
+console.log(final)
