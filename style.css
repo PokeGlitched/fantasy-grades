@@ -1,0 +1,16 @@
+:root {
+    --background: #0D0D0F;
+    --surface: #18171C;
+    --surface-raised: #25232B;
+
+    --sage: #A3AA91;
+    --lavender: #B0A0BC;
+    --cream: #D6CBB9;
+
+    --text: #E5DED4;
+    --text-muted: #8E8997;
+}
+
+body {
+    background-color: var(--background);
+}
