@@ -23,4 +23,44 @@
 
 body {
     background-color: var(--background);
+    font-family: "Inter";
+    color: var(--text);
+    margin: 1rem;
+}
+
+h1 {
+    font-family: "Lora";
+    color: var(--text);
+    margin: auto;
+    margin-bottom: 2rem;
+}
+
+main {
+    display: flex;
+    gap: 10px;
+    max-width: 100%;
+    margin: auto;
+}
+
+main a {  
+
+    background-color: var(--surface);
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    flex: 1;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 12px var(--surface-raised);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    h2 {
+        font-family: "Lora";
+        color: var(--text);
+    }
+    p {
+        color: var(--text-muted);
+    }
 }
