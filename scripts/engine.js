@@ -36,7 +36,7 @@ let categories = [
 // calculate one individual category
 
 function calculateCategory(category){  
-    if (category.possible === 0) {
+    if (category.possible === 0 || category.weight === 0) {
         return null
     } else {
         return Number((category.earned / category.possible * 100))    
@@ -75,6 +75,7 @@ console.log(results)
 function calculateOverall(categories) {
     let weightSum = 0
     let totalWeight = 0
+    let totActiveCats = 0
 
     for (let i = 0; i < categories.length; i++) {
         let currentCat = categories[i]
@@ -85,11 +86,21 @@ function calculateOverall(categories) {
 
         weightSum += currentCat.weight * (currentCat.earned / currentCat.possible)
         totalWeight += currentCat.weight
+        totActiveCats += 1
+    }
+
+    if (totalWeight === 0) {
+    return "No Active Categories"
     }
 
     let finalGrade = (weightSum / totalWeight) * 100
-    return finalGrade + "%"
+    return {
+        TAC: totActiveCats,
+        TAW: totalWeight,
+        fin: finalGrade
+    }
 }
 
 let final = calculateOverall(categories)
 console.log(final)
+
