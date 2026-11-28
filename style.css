@@ -1,3 +1,13 @@
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter/Inter-VariableFont_opsz,wght.ttf");
+}
+
+@font-face {
+    font-family: "Lora";
+    src: url("fonts/lora/Lora-VariableFont_wght.ttf");
+}
+
 :root {
     --background: #0D0D0F;
     --surface: #18171C;
