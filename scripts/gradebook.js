@@ -19,5 +19,10 @@ assignments = [
     new Assignment("Quiz 1", "Quiz", 9, 10)
 ]
 
-assignments[0].calculate()
-console.log(assignments[0])
+
+for (let i = 0; i < assignments.length; i++) {
+    let currentAssignment = assignments[i]
+    currentAssignment.calculate()
+}
+
+console.log(assignments)
