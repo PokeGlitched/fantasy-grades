@@ -27,13 +27,13 @@ for (let i = 0; i < assignments.length; i++) {
 
 console.log(assignments)
 
+let groups = {}
+
 function groupCats() {
-    
-    const groups = {}
 
     for (let i = 0; i < assignments.length; i++) {
-    let currentAssignment = assignments[i]
-    let currentCat = currentAssignment.category
+        let currentAssignment = assignments[i]
+        let currentCat = currentAssignment.category
         if (groups[currentCat]) {
             groups[currentCat].push(currentAssignment)
         } else {
@@ -48,3 +48,29 @@ function groupCats() {
 let Assignments1 = groupCats(assignments)
 
 console.log(Assignments1)
+
+function calculateCats() {
+    
+    let grades = {}
+
+    for (let i = 0; i < groups.length; i++) {
+        
+        let currentCat = groups[i]
+        
+        for (let j = 0; j < groups[i].length; i++) {
+            let currentAssignment = assignments[i]
+
+            let currentEarned = 0
+            let currentPoss = 0
+            if (currentCat === currentAssignment.category) {
+                currentEarned += currentAssignment.pointsEarned
+                currentPoss += currentAssignment.pointsPossible
+            }
+            let currentCatTotal = (currentEarned / currentPoss) * 100
+            
+            grades[currentCat] = currentCatTotal
+        } 
+    }
+
+    return grades
+}
