@@ -140,3 +140,17 @@ let letters = {
     "D-": 65,
     "F": 0
 }
+
+function checkLetterGrade(checked) {
+    let lettersCats = Object.entries(letters)   
+    for (let i = 0; i < lettersCats.length; i++) {
+        let currentGrade = lettersCats[i][1]
+        if (checked >= currentGrade) {
+            return lettersCats[i][0]
+
+        }
+    }
+    return lettersCats[lettersCats.length - 1][0]
+}
+
+console.log(checkLetterGrade(overall))
