@@ -14,15 +14,7 @@ class Assignment {
     }
 }
 
-const assignments = [
-    new Assignment("Homework 1", "HW", 9, 10),
-    new Assignment("Homework 2", "HW", 45, 50),
-    new Assignment("Lab 1", "Lab", 18, 10),
-    new Assignment("Lab 2", "Lab", 10, 10),
-    new Assignment("Test 1", "Test", 0, 10),
-    new Assignment("Test 2", "Test", 0, 10),
-    new Assignment("Quiz 1", "Quiz", 3, 0),
-    new Assignment("Quiz 2", "Quiz", 9, 0)
+let assignments = [
 ]
 
 
@@ -173,7 +165,10 @@ let addAssignment = document.getElementById("addAssignment")
 
 addAssignment.addEventListener("click", () => {
     let newRow = gradeTable.insertRow()
-    console.log(newRow)
+    // console.log(newRow)
+
+    let assignment = new Assignment("", "HW", 0, 0)
+    assignments.push(assignment)
 
     for (let i = 0; i < 6; i++) {
         let cell = newRow.insertCell()
@@ -182,6 +177,9 @@ addAssignment.addEventListener("click", () => {
             let name = document.createElement("input"); 
             name.type = "text"; name.placeholder = "Assignment Name"; 
             cell.appendChild(name)
+            name.addEventListener("input", () => {
+                assignment.name = name.value
+            })
         }
         else if (i === 2) {
             let pe = document.createElement("input"); pe.type = "number"; 
@@ -193,6 +191,8 @@ addAssignment.addEventListener("click", () => {
                 let percentCell = newRow.cells[4]
                 let letterCell = newRow.cells[5]
                 changePercentage(pointsEarned, pointsPossible, percentCell, letterCell)
+                assignment.pointsEarned = Number(pe.value)
+                assignment.calculate()
             })
         }
         else if (i === 3) {
@@ -206,6 +206,8 @@ addAssignment.addEventListener("click", () => {
                 let percentCell = newRow.cells[4]
                 let letterCell = newRow.cells[5]
                 changePercentage(pointsEarned, pointsPossible, percentCell, letterCell)
+                assignment.pointsPossible = Number(pp.value)
+                assignment.calculate()
             })
         }
         else if (i === 4) {
@@ -220,3 +222,4 @@ addAssignment.addEventListener("click", () => {
     }
 }
 )
+
