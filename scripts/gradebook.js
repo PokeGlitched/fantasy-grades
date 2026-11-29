@@ -158,19 +158,25 @@ console.log(checkLetterGrade(overall))
 let Percent = document.getElementById("percent")
 let Earned = document.getElementById("earned")
 let Possible = document.getElementById("possible")
+let Letter = document.getElementById("letter")
 
-function changePercentage(earned, possible, percent) {
+function changePercentage(earned, possible, percent, letter) {
+    if (Number(Possible.value) != 0){
     let e = Number(earned.value)
     let p = Number(possible.value)
-
-    percent.textContent = `${(e/p * 100).toFixed(2)}%`
+    let percentageNumber = (e/p * 100).toFixed(2)
+    percent.textContent = `${percentageNumber}%`
+    letter.textContent = checkLetterGrade(percentageNumber)
+    } else {
+        percent.textContent = "--%"
+        letter.textContent = "--"
+    }
 }
 
 Earned.addEventListener("change", () => {
-    if (Number(Possible.value) != 0) changePercentage(Earned, Possible, Percent); else Percent.textContent = "--%"
-    
+    changePercentage(Earned, Possible, Percent, Letter)
 })
 
 Possible.addEventListener("change", () => {
-    if (Number(Possible.value) != 0) changePercentage(Earned, Possible, Percent); else Percent.textContent = "--%"
+    changePercentage(Earned, Possible, Percent, Letter)
 })
