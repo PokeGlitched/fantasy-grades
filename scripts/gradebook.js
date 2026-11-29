@@ -155,4 +155,22 @@ function checkLetterGrade(checked) {
 
 console.log(checkLetterGrade(overall))
 
-document.getElementById("percent")
+let Percent = document.getElementById("percent")
+let Earned = document.getElementById("earned")
+let Possible = document.getElementById("possible")
+
+function changePercentage(earned, possible, percent) {
+    let e = Number(earned.value)
+    let p = Number(possible.value)
+
+    percent.textContent = `${(e/p * 100).toFixed(2)}%`
+}
+
+Earned.addEventListener("change", () => {
+    if (Number(Possible.value) != 0) changePercentage(Earned, Possible, Percent); else Percent.textContent = "--%"
+    
+})
+
+Possible.addEventListener("change", () => {
+    if (Number(Possible.value) != 0) changePercentage(Earned, Possible, Percent); else Percent.textContent = "--%"
+})
