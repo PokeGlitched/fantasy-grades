@@ -74,10 +74,10 @@ let results = calculateCats(assignments)
 console.log(results)
 
 let weights = {
-    HW: 10, 
-    Lab: 30, 
-    Test: 40, 
-    Quiz: 20
+    HW: 20, 
+    Lab: 40, 
+    Test: 30, 
+    Quiz: 10
 }
 
 function calculateOverall(results, weights) {
@@ -124,3 +124,19 @@ function calculateOverall(results, weights) {
 
 let overall = calculateOverall(results, weights)
 console.log(overall)
+
+let letters = {
+    "A+": 97,
+    "A": 92,
+    "A-": 90,
+    "B+": 87,
+    "B": 82,
+    "B-": 80,
+    "C+": 77,
+    "C": 72,
+    "C-": 70,
+    "D+": 68,
+    "D": 66,
+    "D-": 65,
+    "F": 0
+}
