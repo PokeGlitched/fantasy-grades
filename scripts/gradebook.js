@@ -114,11 +114,12 @@ function calculateOverall(results, weights) {
 
     let overallGrade = 0
     
-    if (totalActiveWeight = 0) {
+    if (totalActiveWeight === 0) {
         overallGrade = "NaN"
     } else overallGrade = totalWeightedGrade / totalActiveWeight
 
-    
+    return overallGrade
+
 }
 
 let overall = calculateOverall(results, weights)
