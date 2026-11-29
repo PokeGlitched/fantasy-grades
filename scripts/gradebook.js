@@ -15,8 +15,14 @@ class Assignment {
 }
 
 const assignments = [
-    new Assignment("Homework 1", "HW", 10, 10),
-    new Assignment("Quiz 1", "Quiz", 9, 10)
+    new Assignment("Homework 1", "HW", 9, 10),
+    new Assignment("Homework 2", "HW", 45, 50),
+    new Assignment("Lab 1", "Lab", 18, 10),
+    new Assignment("Lab 2", "Lab", 10, 10),
+    new Assignment("Test 1", "Test", 0, 10),
+    new Assignment("Test 2", "Test", 0, 10),
+    new Assignment("Quiz 1", "Quiz", 3, 0),
+    new Assignment("Quiz 2", "Quiz", 9, 0)
 ]
 
 
@@ -27,12 +33,12 @@ for (let i = 0; i < assignments.length; i++) {
 
 console.log(assignments)
 
-let groups = {}
+function calculateCats(assignment_group) {
+    let groups = {}
+    let grades = {}
 
-function groupCats() {
-
-    for (let i = 0; i < assignments.length; i++) {
-        let currentAssignment = assignments[i]
+    for (let i = 0; i < assignment_group.length; i++) {
+        let currentAssignment = assignment_group[i]
         let currentCat = currentAssignment.category
         if (groups[currentCat]) {
             groups[currentCat].push(currentAssignment)
@@ -42,35 +48,28 @@ function groupCats() {
         }
     }
 
-    return groups
-}
-
-let Assignments1 = groupCats(assignments)
-
-console.log(Assignments1)
-
-function calculateCats() {
-    
-    let grades = {}
-
-    for (let i = 0; i < groups.length; i++) {
+    for (let i = 0; i < Object.keys(groups).length; i++) {
         
-        let currentCat = groups[i]
+        let currentEarned = 0
+        let currentPoss = 0
+        let currentCat = Object.keys(groups)[i]
         
-        for (let j = 0; j < groups[i].length; i++) {
-            let currentAssignment = assignments[i]
-
-            let currentEarned = 0
-            let currentPoss = 0
-            if (currentCat === currentAssignment.category) {
+        for (let j = 0; j < groups[currentCat].length; j++) {
+            let currentAssignment = groups[currentCat][j]
                 currentEarned += currentAssignment.pointsEarned
                 currentPoss += currentAssignment.pointsPossible
-            }
-            let currentCatTotal = (currentEarned / currentPoss) * 100
-            
-            grades[currentCat] = currentCatTotal
-        } 
-    }
+        }
 
+        if (currentPoss != 0) {
+            let currentCatTotal = (currentEarned / currentPoss) * 100
+            grades[currentCat] = currentCatTotal
+        } else {
+            grades[currentCat] = null
+        }  
+    }
     return grades
 }
+
+let results = calculateCats(assignments)
+
+console.log(results)
