@@ -73,3 +73,15 @@ function calculateCats(assignment_group) {
 let results = calculateCats(assignments)
 
 console.log(results)
+
+let weights = {
+    HW: 10, 
+    Lab: 30, 
+    Test: 40, 
+    Quiz: 20
+}
+
+function calculateOverall(results) {
+    let totalWeightedGrade = 0
+    let totalActiveWeight = 0
+}
