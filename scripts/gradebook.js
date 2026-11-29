@@ -223,3 +223,4 @@ addAssignment.addEventListener("click", () => {
 }
 )
 
+overallGradeText = document.getElementById("ovrGrade")
