@@ -71,7 +71,6 @@ function calculateCats(assignment_group) {
 }
 
 let results = calculateCats(assignments)
-
 console.log(results)
 
 let weights = {
@@ -81,7 +80,46 @@ let weights = {
     Quiz: 20
 }
 
-function calculateOverall(results) {
+function calculateOverall(results, weights) {
     let totalWeightedGrade = 0
     let totalActiveWeight = 0
+
+    let resultsCats = Object.keys(results)
+    let weightsCats = Object.keys(weights)
+
+    if (resultsCats.length != weightsCats.length) {
+        console.log("Your category and weight counts don't match up. Please fix them!")
+        return
+    }
+
+    for (let i = 0; i < resultsCats.length; i++) {
+        if (!weightsCats.includes(resultsCats[i])) {
+            console.log("A category is missing a weight. Please fix it before running again!")
+            return
+        }
+    }
+
+    for (let i = 0; i < resultsCats.length; i++) {
+        let currentCat = resultsCats[i]
+        let currentGrade = results[currentCat]
+        let currentWeight = weights[currentCat]
+
+        if (currentGrade === null) {
+            continue
+        }
+
+        totalActiveWeight += currentWeight
+        totalWeightedGrade += (currentGrade * currentWeight)
+    }
+
+    let overallGrade = 0
+    
+    if (totalActiveWeight = 0) {
+        overallGrade = "NaN"
+    } else overallGrade = totalWeightedGrade / totalActiveWeight
+
+    
 }
+
+let overall = calculateOverall(results, weights)
+console.log(overall)
