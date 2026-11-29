@@ -154,3 +154,5 @@ function checkLetterGrade(checked) {
 }
 
 console.log(checkLetterGrade(overall))
+
+document.getElementById("percent")

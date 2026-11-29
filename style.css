@@ -92,10 +92,11 @@ td {
 
 input {
     font-family: "Inter";
+    font-size: inherit;
     text-align: center;
     background-color: var(--surface-raised) ;
     color: var(--text);
     border: 0px solid var(--text-muted);
     border-radius: 0%;
-    padding: 6px;
+    padding: 0px;
 }
