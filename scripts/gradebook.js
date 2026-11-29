@@ -180,3 +180,5 @@ Earned.addEventListener("input", () => {
 Possible.addEventListener("input", () => {
     changePercentage(Earned, Possible, Percent, Letter)
 })
+
+let GradeBook = document.getElementById("gradebook")
