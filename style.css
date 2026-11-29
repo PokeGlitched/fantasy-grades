@@ -14,11 +14,13 @@
     --surface-raised: #25232B;
 
     --sage: #A3AA91;
+    --dark-sage: #687563;
     --lavender: #B0A0BC;
     --cream: #D6CBB9;
 
     --text: #E5DED4;
     --text-muted: #8E8997;
+    
 }
 
 body {
@@ -76,4 +78,23 @@ table {
 
 th, td {
     padding: 10px;
+}
+
+th {
+    font-family: "Lora";
+    background-color: var(--dark-sage);
+    border-bottom: 2px solid var(--sage);
+}
+
+td {
+    background-color: var(--surface-raised);
+}
+
+input {
+    font-family: "Inter";
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--text-muted);
+    border-radius: 6px;
+    padding: 6px;
 }
