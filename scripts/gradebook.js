@@ -62,9 +62,6 @@ function calculateCats(assignment_group) {
     return grades
 }
 
-let results = calculateCats(assignments)
-console.log(results)
-
 let weights = {
     HW: 20, 
     Lab: 40, 
@@ -114,8 +111,6 @@ function calculateOverall(results, weights) {
 
 }
 
-let overall = calculateOverall(results, weights)
-console.log(overall)
 
 let letters = {
     "A+": 97,
@@ -223,4 +218,12 @@ addAssignment.addEventListener("click", () => {
 }
 )
 
-overallGradeText = document.getElementById("ovrGrade")
+let overallGradeText = document.getElementById("ovrGrade")
+let calcGradebook = document.getElementById("calcGradebook")
+
+calcGradebook.addEventListener(() => {
+    let results = calculateCats(assignments)
+    let overall = calculateOverall(results, weights)
+
+    
+})
