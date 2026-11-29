@@ -191,12 +191,51 @@ addAssignment.addEventListener("click", () => {
     for (let i = 0; i < 6; i++) {
         let cell = newRow.insertCell()
         if (i === 0) cell.textContent = "HW";
-        else if (i === 1) {let name = document.createElement("input"); name.type = "text"; name.placeholder = "Assignment Name"; cell.appendChild(name)}
-        else if (i === 2) {let pe = document.createElement("input"); pe.type = "number"; pe.placeholder = "Points Earned"; cell.appendChild(pe)}
-        else if (i === 3) {let pp = document.createElement("input"); pp.type = "number"; pp.min = 0; pp.placeholder = "Points Possible"; cell.appendChild(pp)}
-        else if (i === 4) {cell.textContent = "--%"}
-        else if (i === 5) {cell.textContent = "--"}
-        else {cell.textContent = "--"}
+        else if (i === 1) {
+            let name = document.createElement("input"); 
+            name.type = "text"; name.placeholder = "Assignment Name"; 
+            cell.appendChild(name)
+        }
+        else if (i === 2) {
+            let pe = document.createElement("input"); pe.type = "number"; 
+            pe.placeholder = "Points Earned";
+            cell.appendChild(pe)
+            pe.addEventListener("input", () => {
+                function getRowsEls() {
+                    pointsEarned = newRow.cells[2].children[0]
+                    pointsPossible = newRow.cells[3].children[0]
+                    percentCell = newRow.cells[4]
+                    letterCell = newRow.cells[5]
+                }
+                getRowsEls()
+                changePercentage(pointsEarned, pointsPossible, percentCell, letterCell)
+            })
+        }
+        else if (i === 3) {
+            let pp = document.createElement("input"); pp.type = "number"; 
+            pp.min = 0; 
+            pp.placeholder = "Points Possible";
+            cell.appendChild(pp)
+            pp.addEventListener("input", () => {
+                function getRowsEls() {
+                    pointsEarned = newRow.cells[2].children[0]
+                    pointsPossible = newRow.cells[3].children[0]
+                    percentCell = newRow.cells[4]
+                    letterCell = newRow.cells[5]
+                }
+                getRowsEls()
+                changePercentage(pointsEarned, pointsPossible, percentCell, letterCell)
+            })
+        }
+        else if (i === 4) {
+            cell.textContent = "--%"
+        }
+        else if (i === 5) {
+            cell.textContent = "--"
+        }
+        else {
+            cell.textContent = "--"
+        }
     }
 }
 )
