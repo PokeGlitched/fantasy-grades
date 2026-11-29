@@ -173,10 +173,10 @@ function changePercentage(earned, possible, percent, letter) {
     }
 }
 
-Earned.addEventListener("change", () => {
+Earned.addEventListener("input", () => {
     changePercentage(Earned, Possible, Percent, Letter)
 })
 
-Possible.addEventListener("change", () => {
+Possible.addEventListener("input", () => {
     changePercentage(Earned, Possible, Percent, Letter)
 })
