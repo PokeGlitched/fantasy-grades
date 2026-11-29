@@ -155,13 +155,8 @@ function checkLetterGrade(checked) {
 
 console.log(checkLetterGrade(overall))
 
-let Percent = document.getElementById("percent")
-let Earned = document.getElementById("earned")
-let Possible = document.getElementById("possible")
-let Letter = document.getElementById("letter")
-
 function changePercentage(earned, possible, percent, letter) {
-    if (Number(Possible.value) != 0){
+    if (Number(possible.value) != 0){
     let e = Number(earned.value)
     let p = Number(possible.value)
     let percentageNumber = (e/p * 100).toFixed(2)
@@ -172,14 +167,6 @@ function changePercentage(earned, possible, percent, letter) {
         letter.textContent = "--"
     }
 }
-
-Earned.addEventListener("input", () => {
-    changePercentage(Earned, Possible, Percent, Letter)
-})
-
-Possible.addEventListener("input", () => {
-    changePercentage(Earned, Possible, Percent, Letter)
-})
 
 let gradeTable = document.getElementById("gradebook")
 let addAssignment = document.getElementById("addAssignment")
@@ -201,13 +188,10 @@ addAssignment.addEventListener("click", () => {
             pe.placeholder = "Points Earned";
             cell.appendChild(pe)
             pe.addEventListener("input", () => {
-                function getRowsEls() {
-                    pointsEarned = newRow.cells[2].children[0]
-                    pointsPossible = newRow.cells[3].children[0]
-                    percentCell = newRow.cells[4]
-                    letterCell = newRow.cells[5]
-                }
-                getRowsEls()
+                let pointsEarned = newRow.cells[2].children[0]
+                let pointsPossible = newRow.cells[3].children[0]
+                let percentCell = newRow.cells[4]
+                let letterCell = newRow.cells[5]
                 changePercentage(pointsEarned, pointsPossible, percentCell, letterCell)
             })
         }
@@ -217,13 +201,10 @@ addAssignment.addEventListener("click", () => {
             pp.placeholder = "Points Possible";
             cell.appendChild(pp)
             pp.addEventListener("input", () => {
-                function getRowsEls() {
-                    pointsEarned = newRow.cells[2].children[0]
-                    pointsPossible = newRow.cells[3].children[0]
-                    percentCell = newRow.cells[4]
-                    letterCell = newRow.cells[5]
-                }
-                getRowsEls()
+                let pointsEarned = newRow.cells[2].children[0]
+                let pointsPossible = newRow.cells[3].children[0]
+                let percentCell = newRow.cells[4]
+                let letterCell = newRow.cells[5]
                 changePercentage(pointsEarned, pointsPossible, percentCell, letterCell)
             })
         }
