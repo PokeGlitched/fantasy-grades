@@ -183,3 +183,20 @@ Possible.addEventListener("input", () => {
 
 let gradeTable = document.getElementById("gradebook")
 let addAssignment = document.getElementById("addAssignment")
+
+addAssignment.addEventListener("click", () => {
+    let newRow = gradeTable.insertRow()
+    console.log(newRow)
+
+    for (let i = 0; i < 6; i++) {
+        let cell = newRow.insertCell()
+        if (i === 0) cell.textContent = "HW";
+        else if (i === 1) {let name = document.createElement("input"); name.type = "text"; name.placeholder = "Assignment Name"; cell.appendChild(name)}
+        else if (i === 2) {let pe = document.createElement("input"); pe.type = "number"; pe.placeholder = "Points Earned"; cell.appendChild(pe)}
+        else if (i === 3) {let pp = document.createElement("input"); pp.type = "number"; pp.min = 0; pp.placeholder = "Points Possible"; cell.appendChild(pp)}
+        else if (i === 4) {cell.textContent = "--%"}
+        else if (i === 5) {cell.textContent = "--"}
+        else {cell.textContent = "--"}
+    }
+}
+)
