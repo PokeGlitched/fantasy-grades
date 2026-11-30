@@ -123,6 +123,7 @@ function changePercentage(earned, possible, percent, letter) {
     }
 }
 
+// #region --- DOM Elements ---
 let gradeTable = document.getElementById("gradebook")
 let addAssignment = document.getElementById("addAssignment")
 let overallGradeText = document.getElementById("ovrGrade")
@@ -133,6 +134,10 @@ let openSett = document.getElementById("open")
 let closeSett = document.getElementById("close")
 let weightChanges = document.getElementById("weightChanges")
 let applyChanges = document.getElementById("apply")
+let newCat = document.getElementById("newCat")
+let newCatWeight = document.getElementById("newCatWeight")
+let addCatBtn = document.getElementById("addCat")
+// #endregion
 
 addAssignment.addEventListener("click", () => {
     let newRow = gradeTable.insertRow()
@@ -219,6 +224,17 @@ closeSett.addEventListener("click", () => {
     settingsPopup.classList.add("hidden")
 })
 
+applyChanges.addEventListener("click", () => {
+    
+    let inputs = weightChanges.querySelectorAll("input")
+
+    inputs.forEach(input => {
+        weights[input.dataset.category] = Number(input.value);
+    })
+
+    settingsPopup.classList.add("hidden")
+})
+
 function weightsInSetts() {
     weightChanges.innerHTML = ""
 
@@ -240,14 +256,15 @@ function weightsInSetts() {
 }
 weightsInSetts()
 
-applyChanges.addEventListener("click", () => {
-    
-    let inputs = weightChanges.querySelectorAll("input")
+addCatBtn.addEventListener("click", () => {
+    let newCatName = newCat.value.trim()
+    let newCatValue = Number(newCatWeight.value)
 
-    inputs.forEach(input => {
-        weights[input.dataset.category] = Number(input.value);
-    })
+    if (newCatName && newCatWeight.value !== "") {
+        if (!(newCatName in weights)) {
+            weights[newCatName] = newCatValue
+        }
+    }
 
-    settingsPopup.classList.add("hidden")
+    weightsInSetts()
 })
-
