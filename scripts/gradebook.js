@@ -216,7 +216,7 @@ calcGradebook.addEventListener("click", () => {
     let results = calculateCats(assignments)
     let overall = calculateOverall(results, weights)
 
-    overallGradeText.textContent = `${overall}% (${checkLetterGrade(overall)})`
+    overallGradeText.textContent = `${(overall).toFixed(2)}% (${checkLetterGrade(overall)})`
     
     catSum.innerHTML = ""
 
@@ -224,7 +224,7 @@ calcGradebook.addEventListener("click", () => {
 
     for (let [category, group] of cats_Grouped) {
         let newLine = document.createElement("p")
-        newLine.textContent = `${category}: ${group}%`
+        newLine.textContent = `${category}: ${(group).toFixed(2)}%`
         catSum.appendChild(newLine)
     }
 })
