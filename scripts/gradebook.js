@@ -241,6 +241,7 @@ let settingsPopup = document.getElementById("settings")
 let openSett = document.getElementById("open")
 let closeSett = document.getElementById("close")
 let weightChanges = document.getElementById("weightChanges")
+let applyChanges = document.getElementById("apply")
 
 openSett.addEventListener("click", () => {
     settingsPopup.classList.remove("hidden")
@@ -250,6 +251,8 @@ closeSett.addEventListener("click", () => {
     settingsPopup.classList.add("hidden")
 })
 
+
+
 function weightsInSetts() {
     weightChanges.innerHTML = ""
 
@@ -257,6 +260,8 @@ function weightsInSetts() {
         let div = document.createElement("div")
         let label = document.createElement("label")
         let input = document.createElement("input")
+        input.dataset.category = category
+
 
         label.textContent = `${category} Weight: `
         input.type = "number"
@@ -267,5 +272,16 @@ function weightsInSetts() {
         weightChanges.appendChild(div)
     })
 }
+
+applyChanges.addEventListener("click", () => {
+    
+    let inputs = weightChanges.querySelectorAll("input")
+
+    inputs.forEach(input => {
+        weights[input.dataset.category] = Number(input.value);
+    })
+
+    settingsPopup.classList.add("hidden")
+})
 
 weightsInSetts()
