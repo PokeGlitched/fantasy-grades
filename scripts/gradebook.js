@@ -14,16 +14,35 @@ class Assignment {
     }
 }
 
-let assignments = [
-]
-
+let assignments = []
 
 for (let i = 0; i < assignments.length; i++) {
     let currentAssignment = assignments[i]
     currentAssignment.calculate()
 }
 
-console.log(assignments)
+let weights = {
+    HW: 20, 
+    Lab: 40, 
+    Test: 30, 
+    Quiz: 10
+}
+
+let letters = {
+    "A+": 97,
+    "A": 92,
+    "A-": 90,
+    "B+": 87,
+    "B": 82,
+    "B-": 80,
+    "C+": 77,
+    "C": 72,
+    "C-": 70,
+    "D+": 68,
+    "D": 66,
+    "D-": 65,
+    "F": 0
+}
 
 function calculateCats(assignment_group) {
     let groups = {}
@@ -62,13 +81,6 @@ function calculateCats(assignment_group) {
     return grades
 }
 
-let weights = {
-    HW: 20, 
-    Lab: 40, 
-    Test: 30, 
-    Quiz: 10
-}
-
 function calculateOverall(results, weights) {
     let totalWeightedGrade = 0
     let totalActiveWeight = 0
@@ -84,23 +96,6 @@ function calculateOverall(results, weights) {
     }
 
     return totalWeightedGrade / totalActiveWeight
-}
-
-
-let letters = {
-    "A+": 97,
-    "A": 92,
-    "A-": 90,
-    "B+": 87,
-    "B": 82,
-    "B-": 80,
-    "C+": 77,
-    "C": 72,
-    "C-": 70,
-    "D+": 68,
-    "D": 66,
-    "D-": 65,
-    "F": 0
 }
 
 function checkLetterGrade(checked) {
@@ -130,6 +125,14 @@ function changePercentage(earned, possible, percent, letter) {
 
 let gradeTable = document.getElementById("gradebook")
 let addAssignment = document.getElementById("addAssignment")
+let overallGradeText = document.getElementById("ovrGrade")
+let calcGradebook = document.getElementById("calcGradebook")
+let catSum = document.getElementById("catSum")
+let settingsPopup = document.getElementById("settings")
+let openSett = document.getElementById("open")
+let closeSett = document.getElementById("close")
+let weightChanges = document.getElementById("weightChanges")
+let applyChanges = document.getElementById("apply")
 
 addAssignment.addEventListener("click", () => {
     let newRow = gradeTable.insertRow()
@@ -191,10 +194,6 @@ addAssignment.addEventListener("click", () => {
 }
 )
 
-let overallGradeText = document.getElementById("ovrGrade")
-let calcGradebook = document.getElementById("calcGradebook")
-let catSum = document.getElementById("catSum")
-
 calcGradebook.addEventListener("click", () => {
     let results = calculateCats(assignments)
     let overall = calculateOverall(results, weights)
@@ -211,12 +210,6 @@ calcGradebook.addEventListener("click", () => {
         catSum.appendChild(newLine)
     }
 })
-
-let settingsPopup = document.getElementById("settings")
-let openSett = document.getElementById("open")
-let closeSett = document.getElementById("close")
-let weightChanges = document.getElementById("weightChanges")
-let applyChanges = document.getElementById("apply")
 
 openSett.addEventListener("click", () => {
     settingsPopup.classList.remove("hidden")
@@ -245,6 +238,7 @@ function weightsInSetts() {
         weightChanges.appendChild(div)
     })
 }
+weightsInSetts()
 
 applyChanges.addEventListener("click", () => {
     
@@ -257,4 +251,3 @@ applyChanges.addEventListener("click", () => {
     settingsPopup.classList.add("hidden")
 })
 
-weightsInSetts()
