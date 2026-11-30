@@ -241,16 +241,23 @@ function weightsInSetts() {
     Object.entries(weights).forEach(([category, weight]) => {
         let div = document.createElement("div")
         let span = document.createElement("span")
+        span.classList.add("categoryName")
+        span.dataset.category = category
+
+        span.addEventListener("click", () => {
+            delete weights[span.dataset.category]
+            weightsInSetts()
+        })
+
         let input = document.createElement("input")
         input.dataset.category = category
-
 
         span.textContent = `${category} Weight: `
         input.type = "number"
         input.value = weight
         input.min = 0
 
-        div.append(label, input)
+        div.append(span, input)
         weightChanges.appendChild(div)
     })
 }

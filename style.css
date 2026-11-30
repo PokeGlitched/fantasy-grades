@@ -193,3 +193,8 @@ button {
 #apply {
     margin-top: 10px;
 }
+
+.categoryName:hover {
+    text-decoration: line-through;
+    cursor: pointer;
+}
