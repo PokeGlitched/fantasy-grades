@@ -151,7 +151,7 @@ addAssignment.addEventListener("click", () => {
     let assignment = new Assignment("", "HW", 0, 0)
     assignments.push(assignment)
 
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
         let cell = newRow.insertCell()
         if (i === 0) {
             let catSelect = document.createElement("select")
@@ -215,9 +215,10 @@ addAssignment.addEventListener("click", () => {
             delBtn.textContent = "X"
             delBtn.classList.add("delBtn")
             delBtn.addEventListener("click", () => {
-                delete assignments[assignment]
-                delete gradeTable[newRow]
+                assignments.splice(assignments.indexOf(assignment), 1)
+                newRow.remove()
             })
+            cell.appendChild(delBtn)
         }
         else {
             cell.textContent = "--"
