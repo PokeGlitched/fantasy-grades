@@ -148,7 +148,20 @@ addAssignment.addEventListener("click", () => {
 
     for (let i = 0; i < 6; i++) {
         let cell = newRow.insertCell()
-        if (i === 0) cell.textContent = "HW";
+        if (i === 0) {
+            let catSelect = document.createElement("select")
+            for (let i = 0; i < Object.keys(weights).length; i++) {
+                let currentCat = Object.keys(weights)[i]
+                let currentOption = document.createElement("option")
+                currentOption.textContent = `${currentCat}`
+                currentOption.value = `${currentCat}`
+                catSelect.appendChild(currentOption)
+            }
+            catSelect.addEventListener("change", () => {
+                assignment.category = catSelect.value
+            })
+            cell.appendChild(catSelect)
+        }
         else if (i === 1) {
             let name = document.createElement("input"); 
             name.type = "text"; name.placeholder = "Assignment Name"; 
