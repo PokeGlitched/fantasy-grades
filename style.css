@@ -44,6 +44,29 @@ main {
     margin: auto;
 }
 
+a {  
+
+    background-color: var(--surface);
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    flex: 1;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 12px var(--surface-raised);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    h2 {
+        font-family: "Lora";
+        color: var(--text);
+    }
+    p {
+        color: var(--text-muted);
+    }
+}
+
 main a {  
 
     background-color: var(--surface);
@@ -66,6 +89,8 @@ main a {
         color: var(--text-muted);
     }
 }
+
+
 
 #gradebookcontainer {
     width: fit-content;
