@@ -132,3 +132,18 @@ button {
         transform: scale(0.97);
     }
 }
+
+
+
+#settings {
+    
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0.3 ease;
+
+    &.hidden {
+        opacity: 0;
+        display: none;
+    }
+
+}
