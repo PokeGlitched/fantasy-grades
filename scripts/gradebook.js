@@ -73,42 +73,17 @@ function calculateOverall(results, weights) {
     let totalWeightedGrade = 0
     let totalActiveWeight = 0
 
-    let resultsCats = Object.keys(results)
-    let weightsCats = Object.keys(weights)
+    for (let category in weights) {
+        let currentGrade = results[category]
+        let currentWeight = weights[category]
 
-    if (resultsCats.length != weightsCats.length) {
-        console.log("Your category and weight counts don't match up. Please fix them!")
-        return
-    }
-
-    for (let i = 0; i < resultsCats.length; i++) {
-        if (!weightsCats.includes(resultsCats[i])) {
-            console.log("A category is missing a weight. Please fix it before running again!")
-            return
-        }
-    }
-
-    for (let i = 0; i < resultsCats.length; i++) {
-        let currentCat = resultsCats[i]
-        let currentGrade = results[currentCat]
-        let currentWeight = weights[currentCat]
-
-        if (currentGrade === null) {
-            continue
-        }
+        if (currentGrade == null) continue
 
         totalActiveWeight += currentWeight
         totalWeightedGrade += (currentGrade * currentWeight)
     }
 
-    let overallGrade = 0
-    
-    if (totalActiveWeight === 0) {
-        overallGrade = "NaN"
-    } else overallGrade = totalWeightedGrade / totalActiveWeight
-
-    return overallGrade
-
+    return totalWeightedGrade / totalActiveWeight
 }
 
 
@@ -250,8 +225,6 @@ openSett.addEventListener("click", () => {
 closeSett.addEventListener("click", () => {
     settingsPopup.classList.add("hidden")
 })
-
-
 
 function weightsInSetts() {
     weightChanges.innerHTML = ""
