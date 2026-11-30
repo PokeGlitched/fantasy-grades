@@ -240,6 +240,7 @@ calcGradebook.addEventListener("click", () => {
 let settingsPopup = document.getElementById("settings")
 let openSett = document.getElementById("open")
 let closeSett = document.getElementById("close")
+let weightChanges = document.getElementById("weightChanges")
 
 openSett.addEventListener("click", () => {
     settingsPopup.classList.remove("hidden")
@@ -248,3 +249,23 @@ openSett.addEventListener("click", () => {
 closeSett.addEventListener("click", () => {
     settingsPopup.classList.add("hidden")
 })
+
+function weightsInSetts() {
+    weightChanges.innerHTML = ""
+
+    Object.entries(weights).forEach(([category, weight]) => {
+        let div = document.createElement("div")
+        let label = document.createElement("label")
+        let input = document.createElement("input")
+
+        label.textContent = `${category} Weight: `
+        input.type = "number"
+        input.value = weight
+        input.min = 0
+
+        div.append(label, input)
+        weightChanges.appendChild(div)
+    })
+}
+
+weightsInSetts()

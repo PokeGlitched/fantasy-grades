@@ -170,3 +170,26 @@ button {
 .importantText {
     font-family: "Lora";
 }
+
+#weightChanges {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    
+}
+
+#weightChanges input {
+    width: 60px;
+    text-align: center;
+}
+
+#weightChanges input::-webkit-inner-spin-button,
+#weightChanges input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#apply {
+    margin-top: 10px;
+}
