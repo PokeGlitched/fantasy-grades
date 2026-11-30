@@ -73,7 +73,7 @@ function calculateCats(assignment_group) {
 
         if (currentPoss != 0) {
             let currentCatTotal = (currentEarned / currentPoss) * 100
-            grades[currentCat] = currentCatTotal
+            grades[currentCat] = [currentEarned, currentPoss, currentCatTotal]
         } else {
             grades[currentCat] = null
         }  
@@ -86,14 +86,19 @@ function calculateOverall(results, weights) {
     let totalActiveWeight = 0
 
     for (let category in weights) {
-        let currentGrade = results[category]
+        if (results[category] == null) continue
+
+        let currentGrade = results[category][2]
         let currentWeight = weights[category]
 
         if (currentGrade == null) continue
 
         totalActiveWeight += currentWeight
         totalWeightedGrade += (currentGrade * currentWeight)
+    
     }
+
+    if (totalActiveWeight === 0) return 0
 
     return totalWeightedGrade / totalActiveWeight
 }
@@ -205,6 +210,15 @@ addAssignment.addEventListener("click", () => {
         else if (i === 5) {
             cell.textContent = "--"
         }
+        else if (i === 6) {
+            let delBtn = document.createElement("span")
+            delBtn.textContent = "X"
+            delBtn.classList.add("delBtn")
+            delBtn.addEventListener("click", () => {
+                delete assignments[assignment]
+                delete gradeTable[newRow]
+            })
+        }
         else {
             cell.textContent = "--"
         }
@@ -224,7 +238,7 @@ calcGradebook.addEventListener("click", () => {
 
     for (let [category, group] of cats_Grouped) {
         let newLine = document.createElement("p")
-        newLine.textContent = `${category}: ${(group).toFixed(2)}%`
+        newLine.textContent = `${category}: ${(group[2]).toFixed(2)}% (${group[0]} / ${group[1]})`
         catSum.appendChild(newLine)
     }
 })
