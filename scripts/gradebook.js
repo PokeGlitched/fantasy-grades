@@ -237,3 +237,7 @@ calcGradebook.addEventListener("click", () => {
     }
 })
 
+let settingsPopup = document.getElementById("settings")
+let openSett = document.getElementById("open")
+let CloseSett = document.getElementById("close")
+
