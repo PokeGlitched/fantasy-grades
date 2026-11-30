@@ -240,12 +240,12 @@ function weightsInSetts() {
 
     Object.entries(weights).forEach(([category, weight]) => {
         let div = document.createElement("div")
-        let label = document.createElement("label")
+        let span = document.createElement("span")
         let input = document.createElement("input")
         input.dataset.category = category
 
 
-        label.textContent = `${category} Weight: `
+        span.textContent = `${category} Weight: `
         input.type = "number"
         input.value = weight
         input.min = 0
