@@ -140,8 +140,6 @@ function checkLetterGrade(checked) {
     return lettersCats[lettersCats.length - 1][0]
 }
 
-console.log(checkLetterGrade(overall))
-
 function changePercentage(earned, possible, percent, letter) {
     if (Number(possible.value) != 0){
     let e = Number(earned.value)
@@ -220,10 +218,22 @@ addAssignment.addEventListener("click", () => {
 
 let overallGradeText = document.getElementById("ovrGrade")
 let calcGradebook = document.getElementById("calcGradebook")
+let catSum = document.getElementById("catSum")
 
-calcGradebook.addEventListener(() => {
+calcGradebook.addEventListener("click", () => {
     let results = calculateCats(assignments)
     let overall = calculateOverall(results, weights)
 
+    overallGradeText.textContent = `${overall}% (${checkLetterGrade(overall)})`
     
+    catSum.innerHTML = ""
+
+    cats_Grouped = Object.entries(results)
+
+    for (let [category, group] of cats_Grouped) {
+        let newLine = document.createElement("p")
+        newLine.textContent = `${category}: ${group}%`
+        catSum.appendChild(newLine)
+    }
 })
+
