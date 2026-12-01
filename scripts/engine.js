@@ -104,3 +104,5 @@ function calculateOverall(categories) {
 let final = calculateOverall(categories)
 console.log(final)
 
+let visualContent = document.getElementById("gradeVisualContent")
+catProcessor(categories)
