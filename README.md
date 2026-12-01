@@ -10,20 +10,26 @@ That is the goal of Fantasy Grades - a place where you can ask anything about yo
 ## Features
 
 ### So Far
-- Absolutely nothing.
+- Grade Book that calculates grade like PowerSchool
+- localStorage
 
 ### Planned
-- Grade Calculator that calculates grade like PowerSchool
-- Grid to Calculate Grades (Example Screenshot Below)
 - Prompt for AI to make study guides
-- QOL features that my old website didn't have (light/dark mode, auto saving to localStorage, visuals)
 - Special Cases (Finals, Dropped Grades)
 - Goal Grades and What If scenarios ("yoo gpt here are my grades can i get a 90 for the marking period" "nah twin u cooked")
 
 ## Languages Used
 I will forever be an HTML/CSS/JS ~~prisoner~~ warrior!
 
+## How to Run
+Go to https://pokeglitched.github.io/fantasy-grades/ to use the website!
 
 ## Screenies
 ![Example Grid of What End Grid Will Look Like (Grades Blurred)](screenies4README.md/screenie-for-example-of-final-grid.png)
 (Example Grid of What End Grid Will Look Like (Grades Blurred for Privacy))
+
+![Landing Page](screenies4README.md/main-page.png)
+Landing Page (after entering some grades)
+
+![Gradebook Page](screenies4README.md/grade-book.png)
+Gradebook Page Example with some grades in
