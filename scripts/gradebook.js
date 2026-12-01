@@ -150,6 +150,7 @@ addAssignment.addEventListener("click", () => {
 
     let assignment = new Assignment("", "HW", 0, 0)
     assignments.push(assignment)
+    assignment.row = newRow
 
     for (let i = 0; i < 7; i++) {
         let cell = newRow.insertCell()
@@ -274,7 +275,15 @@ function weightsInSetts() {
         span.dataset.category = category
 
         span.addEventListener("click", () => {
-            delete weights[span.dataset.category]
+            let category = span.dataset.category
+            assignments = assignments.filter(assignment => {
+                if (assignment.category === category) {
+                    assignment.row.remove()
+                    return false
+                }
+                return true
+            })
+            delete weights[category]
             weightsInSetts()
         })
 
