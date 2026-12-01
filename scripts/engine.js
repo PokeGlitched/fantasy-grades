@@ -1,40 +1,3 @@
-let category1 = {
-    name: "Tests",
-    earned: 9,
-    possible: 10,
-    weight: 30
-}
-
-let category2 = {
-    name: "HW",
-    earned: 10,
-    possible: 0,
-    weight: 40
-}
-
-let category3 = {
-    name: "Lab",
-    earned: 0,
-    possible: 10,
-    weight: 10
-}
-
-let category4 = {
-    name: "Lab",
-    earned: 85,
-    possible: 100,
-    weight: 20
-}
-
-let categories = [
-    category1,
-    category2,
-    category3,
-    category4
-]
-
-// calculate one individual category
-
 function calculateCategory(category){  
     if (category.possible === 0 || category.weight === 0) {
         return null
@@ -42,9 +5,6 @@ function calculateCategory(category){
         return Number((category.earned / category.possible * 100))    
     }
 }
-
-
-// calculate all categories individually
 
 function catProcessor(categories) {
     
@@ -66,11 +26,6 @@ function catProcessor(categories) {
 
 return categoryResults
 }
-
-let results = catProcessor(categories)
-console.log(results)
-
-// calculate final grade 
 
 function calculateOverall(categories) {
     let weightSum = 0
@@ -104,7 +59,7 @@ function calculateOverall(categories) {
 let final = calculateOverall(categories)
 console.log(final)
 
-let visualContent = document.getElementById("gradeVisualContent")
+let visualContent = document.getElementById("visualsContent")
 catProcessor(categories)
 
 function makeBarGraph(category) {
@@ -140,3 +95,14 @@ function showBars(results) {
 }
 
 const savedResults = JSON.parse(localStorage.getItem("fantasyGrades")) || [];
+
+let results = Object.entries(savedResults).map(([name, group]) => {
+    if (group === null) return null;
+
+    return {
+        name: name,
+        value: group[2]
+    };
+}).filter(category => category !== null);
+
+showBars(results)
