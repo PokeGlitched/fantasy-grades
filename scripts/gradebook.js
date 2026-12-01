@@ -239,7 +239,8 @@ calcGradebook.addEventListener("click", () => {
 
     for (let [category, group] of cats_Grouped) {
         let newLine = document.createElement("p")
-        newLine.textContent = `${category}: ${(group[2]).toFixed(2)}% (${group[0]} / ${group[1]})`
+        
+        if (group != null) newLine.textContent = `${category}: ${(group[2]).toFixed(2)}% (${group[0]} / ${group[1]})`; else newLine.textContent = `${category}: Inactive (no graded assignments)`
         catSum.appendChild(newLine)
     }
 })
