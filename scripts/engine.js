@@ -76,7 +76,7 @@ function makeBarGraph(category) {
     fill.style.width = `${category.value}%`
 
     track.appendChild(fill)
-    bar.appendChild(catName, catPerc, track)
+    bar.append(catName, catPerc, track)
 
     return bar
 }
