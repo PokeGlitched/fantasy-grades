@@ -235,7 +235,7 @@ calcGradebook.addEventListener("click", () => {
     
     catSum.innerHTML = ""
 
-    cats_Grouped = Object.entries(results)
+    let cats_Grouped = Object.entries(results)
 
     for (let [category, group] of cats_Grouped) {
         let newLine = document.createElement("p")
