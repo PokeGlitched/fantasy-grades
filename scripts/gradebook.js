@@ -86,16 +86,16 @@ function calculateOverall(results, weights) {
     let totalActiveWeight = 0
 
     for (let category in weights) {
-        if (results[category] == null) continue
-
-        let currentGrade = results[category][2]
+        let currentResult = results[category]
         let currentWeight = weights[category]
+        
+        if (currentResult === null || currentResult === undefined) continue
+        if (currentWeight <= 0) continue
 
-        if (currentGrade == null) continue
+        let currentGrade = currentResult[2]
 
         totalActiveWeight += currentWeight
         totalWeightedGrade += (currentGrade * currentWeight)
-    
     }
 
     if (totalActiveWeight === 0) return 0
