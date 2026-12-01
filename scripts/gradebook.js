@@ -144,6 +144,31 @@ let newCatWeight = document.getElementById("newCatWeight")
 let addCatBtn = document.getElementById("addCat")
 // #endregion
 
+function populateDropdown(dropdown) {
+    for (let i = 0; i < Object.keys(weights).length; i++) {
+        let currentCat = Object.keys(weights)[i]
+        let currentOption = document.createElement("option")
+        currentOption.textContent = `${currentCat}`
+        currentOption.value = `${currentCat}`
+        dropdown.appendChild(currentOption)
+    }
+}
+
+function refreshDropdowns() {
+    for (let dropdownx of dropdowns) {
+        let selectedCat = dropdownx.value
+        
+        dropdownx.innerHTML = ""
+        populateDropdown(dropdownx)
+
+        if (selectedCat in weights) {
+            dropdownx.value = selectedCat
+        } else {
+            dropdownx.value = Object.keys(weights)[0]
+        }
+    }
+}
+
 addAssignment.addEventListener("click", () => {
     let newRow = gradeTable.insertRow()
     // console.log(newRow)
@@ -156,13 +181,7 @@ addAssignment.addEventListener("click", () => {
         let cell = newRow.insertCell()
         if (i === 0) {
             let catSelect = document.createElement("select")
-            for (let i = 0; i < Object.keys(weights).length; i++) {
-                let currentCat = Object.keys(weights)[i]
-                let currentOption = document.createElement("option")
-                currentOption.textContent = `${currentCat}`
-                currentOption.value = `${currentCat}`
-                catSelect.appendChild(currentOption)
-            }
+            populateDropdown(catSelect)
             catSelect.addEventListener("change", () => {
                 assignment.category = catSelect.value
             })
@@ -310,6 +329,6 @@ addCatBtn.addEventListener("click", () => {
             weights[newCatName] = newCatValue
         }
     }
-
+    refreshDropdowns()
     weightsInSetts()
 })
