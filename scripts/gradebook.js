@@ -155,6 +155,8 @@ function populateDropdown(dropdown) {
 }
 
 function refreshDropdowns() {
+    let dropdowns = gradeTable.querySelectorAll("select")
+    
     for (let dropdownx of dropdowns) {
         let selectedCat = dropdownx.value
         
@@ -329,6 +331,6 @@ addCatBtn.addEventListener("click", () => {
             weights[newCatName] = newCatValue
         }
     }
-    refreshDropdowns()
     weightsInSetts()
+    refreshDropdowns()
 })
