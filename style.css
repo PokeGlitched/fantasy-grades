@@ -261,3 +261,18 @@ select, option {
 #categoryBar p {
     margin: 0;
 }
+
+.barTrack {
+    width: 100%;
+    height: 18px;
+    background: var(--surface-raised);
+    border-radius: 1000px;
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    background: var(--sage);
+    border-radius: 1000px;
+}
+
