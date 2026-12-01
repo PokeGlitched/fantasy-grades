@@ -106,3 +106,26 @@ console.log(final)
 
 let visualContent = document.getElementById("gradeVisualContent")
 catProcessor(categories)
+
+function makeBarGraph(category) {
+    let bar = document.createElement("div")
+    bar.className = "categoryBar"
+
+    let catName = document.createElement("p")
+    let catPerc = document.createElement("p")
+
+    catName.textContent = category.name
+    catPerc.textContent = `${category.value}%`
+
+    let track = document.createElement("div") 
+    let fill = document.createElement("div")
+
+    track.className = "barTrack"
+    fill.className = "barFill"
+    fill.style.width = `${category.value}%`
+
+    track.appendChild(fill)
+    bar.appendChild(label, percentage, track)
+
+    return bar
+}
