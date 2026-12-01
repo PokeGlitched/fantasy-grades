@@ -56,11 +56,7 @@ function calculateOverall(categories) {
     }
 }
 
-let final = calculateOverall(categories)
-console.log(final)
-
 let visualContent = document.getElementById("visualsContent")
-catProcessor(categories)
 
 function makeBarGraph(category) {
     let bar = document.createElement("div")
@@ -80,7 +76,7 @@ function makeBarGraph(category) {
     fill.style.width = `${category.value}%`
 
     track.appendChild(fill)
-    bar.appendChild(label, percentage, track)
+    bar.appendChild(catName, catPerc, track)
 
     return bar
 }
