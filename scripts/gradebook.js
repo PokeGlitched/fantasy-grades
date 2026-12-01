@@ -253,6 +253,8 @@ addAssignment.addEventListener("click", () => {
 )
 
 calcGradebook.addEventListener("click", () => {
+    results = calculateCats(assignments)
+    localStorage.setItem("fantasyGrades", JSON.stringify(results))
     let overall = calculateOverall(results, weights)
 
     overallGradeText.textContent = `${(overall).toFixed(2)}% (${checkLetterGrade(overall)})`

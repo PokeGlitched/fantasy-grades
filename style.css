@@ -245,3 +245,10 @@ select, option {
     text-decoration: line-through;
     cursor: pointer;
 }
+
+#visualsContent {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
