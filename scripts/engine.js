@@ -129,3 +129,12 @@ function makeBarGraph(category) {
 
     return bar
 }
+
+function showBars(results) {
+    visualContent.innerHTML = ""
+    for (let category of results) {
+        if (category.value === null) continue
+        let bar = makeBarGraph(category)
+        visualContent.appendChild(bar)
+    }
+}
