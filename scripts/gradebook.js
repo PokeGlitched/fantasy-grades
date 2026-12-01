@@ -305,6 +305,7 @@ function weightsInSetts() {
                 return true
             })
             delete weights[category]
+            refreshDropdowns()
             weightsInSetts()
         })
 
@@ -331,6 +332,6 @@ addCatBtn.addEventListener("click", () => {
             weights[newCatName] = newCatValue
         }
     }
-    weightsInSetts()
     refreshDropdowns()
+    weightsInSetts()
 })
