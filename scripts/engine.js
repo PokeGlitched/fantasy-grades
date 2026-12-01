@@ -138,3 +138,5 @@ function showBars(results) {
         visualContent.appendChild(bar)
     }
 }
+
+const savedResults = JSON.parse(localStorage.getItem("fantasyGrades")) || [];

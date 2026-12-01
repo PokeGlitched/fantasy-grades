@@ -81,6 +81,9 @@ function calculateCats(assignment_group) {
     return grades
 }
 
+let results = calculateCats(assignments)
+localStorage.setItem("fantasyGrades", JSON.stringify(results))
+
 function calculateOverall(results, weights) {
     let totalWeightedGrade = 0
     let totalActiveWeight = 0
@@ -250,7 +253,6 @@ addAssignment.addEventListener("click", () => {
 )
 
 calcGradebook.addEventListener("click", () => {
-    let results = calculateCats(assignments)
     let overall = calculateOverall(results, weights)
 
     overallGradeText.textContent = `${(overall).toFixed(2)}% (${checkLetterGrade(overall)})`
